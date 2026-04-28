@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  /* Custom brand tokens */
+  --color-ucl-navy: #001489;
+  --color-ucl-gold: #C8A84B;
+  --color-brand-bg: #0a0a0f;
+  --color-brand-silver: #e8e8e8;
+  --color-brand-muted: #888888;
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: #0a0a0f;
+  --foreground: #e8e8e8;
+  --card: #111118;
+  --card-foreground: #e8e8e8;
+  --popover: #111118;
+  --popover-foreground: #e8e8e8;
+  --primary: #C8A84B;
+  --primary-foreground: #0a0a0f;
+  --secondary: #1a1a24;
+  --secondary-foreground: #e8e8e8;
+  --muted: #1a1a24;
+  --muted-foreground: #888888;
+  --accent: #001489;
+  --accent-foreground: #e8e8e8;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(200, 168, 75, 0.15);
+  --input: #1a1a24;
+  --ring: #C8A84B;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+    background-color: #0a0a0f;
+    color: #e8e8e8;
+    overflow-x: hidden;
+  }
+}
+
+/* Display font */
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+/* Hero fade-in */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-hero-title {
+  animation: heroFadeUp 1s ease forwards;
+}
+
+.animate-hero-sub {
+  animation: heroFadeUp 1s ease 0.3s forwards;
+  opacity: 0;
+}
+
+.animate-hero-line {
+  animation: heroFadeIn 1.2s ease 0.6s forwards;
+  opacity: 0;
+}
+
+/* Gallery item reveal */
+.gallery-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.gallery-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gold divider line */
+.gold-line {
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: #C8A84B;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8A84B;
+  border-radius: 2px;
+}
